@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quinn Creative Studio — Sistema de Diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lime-1:#c4e04a;
+    --lime-2:#9dbb2f;
+    --lime-3:#7fa022;
+    --ink:#2a1730;
+    --ink-soft:#3a2444;
+    --mauve:#5c4463;
+    --charcoal:#221f22;
+    --paper:#faf8f2;
+    --white:#ffffff;
+    --silver-1:#e7e7e7;
+    --silver-2:#b7b7b7;
+    --blush:#f0b6d8;
+    --stroke-w:5px;
+    --radius-blob: 48% 52% 55% 45% / 50% 45% 55% 50%;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 8%, rgba(196,224,74,0.35), transparent 40%),
+      radial-gradient(circle at 90% 85%, rgba(240,182,216,0.25), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    padding-bottom:80px;
+  }
+
+  ::selection{ background:var(--lime-1); color:var(--ink); }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+
+  a{ color:inherit; }
+
+  /* ---------- shared sticker frame ---------- */
+  .sticker{
+    background:var(--white);
+    border:var(--stroke-w) solid var(--ink);
+    border-radius:22px;
+    box-shadow: 7px 7px 0 var(--mauve), 12px 12px 0 var(--blush);
+    position:relative;
+  }
+
+  code, .mono{ font-family:'JetBrains Mono', monospace; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    background:var(--ink); color:var(--lime-1);
+    padding:7px 14px; border-radius:100px;
+    border:2px solid var(--ink);
+  }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--lime-1); }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+    margin-top:26px;
+  }
+  @media (max-width: 860px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  h1.brand{
+    font-family:'Bungee', cursive;
+    font-size:clamp(40px, 6vw, 68px);
+    line-height:1.02;
+    margin:18px 0 10px;
+    color:var(--ink);
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+  h1.brand em{
+    font-style:normal;
+    background:linear-gradient(180deg,var(--lime-1),var(--lime-3));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+  .hero p.lede{
+    font-size:17.5px;
+    max-width:46ch;
+    color:var(--ink-soft);
+  }
+  .hero-logo{
+    display:flex; justify-content:center;
+  }
+  .hero-logo img{
+    max-width:340px; width:100%;
+    filter: drop-shadow(0 14px 22px rgba(42,23,48,0.18));
+  }
+
+  /* ---------- SECTION HEADER ---------- */
+  section{ padding:54px 0; border-top:3px dashed var(--silver-2); }
+  .sec-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:20px;
+    margin-bottom:30px; flex-wrap:wrap;
+  }
+  .sec-head h2{
+    font-family:'Bungee', cursive;
+    font-size:clamp(24px, 3.4vw, 34px);
+    margin:0;
+    color:var(--ink);
+  }
+  .sec-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; color:var(--lime-3); font-weight:600;
+    background:rgba(196,224,74,0.25);
+    border:1.5px solid var(--lime-3);
+    padding:4px 10px; border-radius:8px;
+  }
+  .sec-desc{ color:var(--mauve); max-width:60ch; font-size:15px; }
+
+  /* ---------- COLOR PALETTE ---------- */
+  .swatch-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(190px,1fr));
+    gap:20px;
+  }
+  .swatch{
+    border:var(--stroke-w) solid var(--ink);
+    border-radius:18px;
+    overflow:hidden;
+    background:var(--white);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .swatch .fill{ height:96px; }
+  .swatch .info{ padding:12px 14px 14px; }
+  .swatch .name{ font-weight:700; font-size:14.5px; }
+  .swatch .role{ font-size:12px; color:var(--mauve); margin:2px 0 8px; }
+  .swatch .hex{ font-family:'JetBrains Mono', monospace; font-size:12.5px; background:var(--paper); padding:3px 7px; border-radius:6px; display:inline-block; border:1px solid var(--silver-2); }
+
+  /* ---------- TYPE ---------- */
+  .type-row{
+    display:flex; align-items:baseline; gap:24px;
+    padding:18px 0; border-bottom:1.5px dashed var(--silver-2);
+    flex-wrap:wrap;
+  }
+  .type-row:last-child{ border-bottom:none; }
+  .type-tag{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--mauve);
+    width:120px; flex-shrink:0; text-transform:uppercase; letter-spacing:.08em;
+  }
+  .type-sample.display{ font-family:'Bungee', cursive; }
+  .type-sample.utility{ font-family:'JetBrains Mono', monospace; font-weight:600; }
+  .type-sample.body{ font-family:'Space Grotesk', sans-serif; }
+
+  .font-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:36px;}
+  @media (max-width:760px){ .font-cards{ grid-template-columns:1fr; } }
+  .font-card{ padding:22px; }
+  .font-card .role{ font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--lime-3); font-weight:700;}
+  .font-card .fname{ font-size:22px; font-weight:700; margin:6px 0 4px;}
+  .font-card .fdesc{ font-size:13.5px; color:var(--mauve); }
+
+  /* ---------- ICON / MASCOT ---------- */
+  .mascot-row{ display:flex; gap:22px; flex-wrap:wrap; align-items:center; }
+  .mascot-item{ text-align:center; width:150px; }
+  .mascot-item .frame{
+    background:var(--lime-1);
+    border:var(--stroke-w) solid var(--ink);
+    border-radius: var(--radius-blob);
+    box-shadow:5px 5px 0 var(--ink);
+    aspect-ratio:1;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    margin-bottom:8px;
+  }
+  .mascot-item img{ width:78%; }
+  .mascot-item .label{ font-size:12.5px; font-weight:600; color:var(--ink-soft); }
+
+  /* ---------- STROKE SYSTEM DIAGRAM ---------- */
+  .stroke-demo{ display:flex; gap:34px; align-items:center; flex-wrap:wrap; }
+  .stroke-layers{ display:flex; gap:18px; align-items:flex-end; }
+  .layer-box{
+    width:64px;height:64px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--white); text-align:center; padding:4px;
+  }
+  .l1{ background:var(--blush); }
+  .l2{ background:var(--mauve); }
+  .l3{ background:var(--ink); }
+  .l4{ background:var(--white); border:4px solid var(--ink); color:var(--ink); }
+
+  .anatomy-word{
+    font-family:'Bungee', cursive;
+    font-size:64px;
+    color:var(--lime-1);
+    -webkit-text-stroke:4px var(--ink);
+    text-shadow: 6px 6px 0 var(--mauve), 10px 10px 0 var(--blush);
+    letter-spacing:1px;
+  }
+
+  /* ---------- COMPONENTS ---------- */
+  .comp-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+  .comp-card{ padding:26px; }
+  .comp-card .clabel{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mauve); text-transform:uppercase; letter-spacing:.08em; margin-bottom:14px; }
+
+  .btn{
+    font-family:'Bungee', cursive;
+    font-size:15px;
+    color:var(--ink);
+    background:var(--lime-1);
+    border:3px solid var(--ink);
+    border-radius:100px;
+    padding:12px 26px;
+    cursor:pointer;
+    box-shadow:4px 4px 0 var(--ink);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn.secondary{ background:var(--white); }
+  .btn.ghost{ background:transparent; box-shadow:none; }
+
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'JetBrains Mono',monospace; font-weight:600; font-size:12px;
+    background:var(--ink); color:var(--lime-1);
+    border-radius:100px; padding:6px 12px;
+  }
+  .badge.alt{ background:var(--lime-1); color:var(--ink); border:2px solid var(--ink); }
+
+  .tag-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .chip{
+    font-size:13px; font-weight:600;
+    border:2.5px solid var(--ink);
+    border-radius:10px;
+    padding:6px 12px;
+    background:var(--white);
+    box-shadow:3px 3px 0 var(--ink);
+  }
+
+  .quote-card{
+    background:var(--ink); color:var(--paper);
+    border-radius:22px; padding:26px;
+    border:3px solid var(--ink);
+  }
+  .quote-card .qmark{ font-family:'Bungee',cursive; font-size:40px; color:var(--lime-1); line-height:.6; }
+
+  /* ---------- DO / DONT ---------- */
+  .dd-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:700px){ .dd-grid{ grid-template-columns:1fr; } }
+  .dd-card{ padding:20px 22px; }
+  .dd-card.do{ box-shadow:5px 5px 0 var(--lime-3); }
+  .dd-card.dont{ box-shadow:5px 5px 0 #c65b6b; }
+  .dd-head{ font-family:'Bungee',cursive; font-size:15px; display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+  .dd-head.do{ color:var(--lime-3); }
+  .dd-head.dont{ color:#c65b6b; }
+  .dd-card p{ font-size:13.5px; color:var(--ink-soft); margin:0; }
+
+  /* footer */
+  footer{ text-align:center; padding-top:50px; color:var(--mauve); font-size:13px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="eyebrow"><span class="dot"></span> Brand & Sistema de Diseño</span>
+    <div class="hero-grid">
+      <div>
+        <h1 class="brand">QUINN<br><em>Creative Studio</em></h1>
+        <p class="lede">Identidad tipo sticker de skate / street art: contornos gruesos color berenjena, relleno verde lima ácido, sombras apiladas en malva y rosa, y una calavera sonriente como mascota recurrente. Este documento fija los tokens y componentes para mantener esa voz visual en cualquier pieza.</p>
+        <div class="tag-row" style="margin-top:20px;">
+          <span class="chip">Sticker / graffiti</span>
+          <span class="chip">Contorno grueso</span>
+          <span class="chip">Calavera simpática</span>
+          <span class="chip">Sombra apilada</span>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img src="assets/logo-full.png" alt="Logotipo completo Quinn Creative Studio">
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 COLOR -->
+  <section>
+    <div class="sec-head">
+      <h2>Paleta de color</h2>
+      <span class="sec-num">01 — Color</span>
+    </div>
+    <p class="sec-desc">Seis tokens: un verde protagonista (con su gradiente de aplicación), la tinta oscura que dibuja todos los contornos, dos tonos de sombra apilada, y neutros de soporte.</p>
+
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="fill" style="background:linear-gradient(180deg,var(--lime-1),var(--lime-2));"></div>
+        <div class="info">
+          <div class="name">Lima Primario</div>
+          <div class="role">Relleno de marca, fondos hero</div>
+          <span class="hex">#C4E04A → #9DBB2F</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:var(--ink);"></div>
+        <div class="info">
+          <div class="name">Tinta Berenjena</div>
+          <div class="role">Contornos, texto, íconos</div>
+          <span class="hex">#2A1730</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:var(--mauve);"></div>
+        <div class="info">
+          <div class="name">Sombra Malva</div>
+          <div class="role">1ª capa de sombra apilada</div>
+          <span class="hex">#5C4463</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:var(--blush);"></div>
+        <div class="info">
+          <div class="name">Sombra Blush</div>
+          <div class="role">2ª capa de sombra apilada</div>
+          <span class="hex">#F0B6D8</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:var(--charcoal);"></div>
+        <div class="info">
+          <div class="name">Carbón</div>
+          <div class="role">Placas / fondos oscuros</div>
+          <span class="hex">#221F22</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:linear-gradient(180deg,var(--silver-1),var(--silver-2));"></div>
+        <div class="info">
+          <div class="name">Plata</div>
+          <div class="role">Texto secundario, biseles</div>
+          <span class="hex">#E7E7E7 → #B7B7B7</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 TYPE -->
+  <section>
+    <div class="sec-head">
+      <h2>Tipografía</h2>
+      <span class="sec-num">02 — Type</span>
+    </div>
+    <p class="sec-desc">Tres roles: una display rotulada para titulares (hace de "spray" tipográfico), una mono utilitaria para etiquetas/datos, y una sans limpia para texto largo.</p>
+
+    <div class="font-cards">
+      <div class="sticker font-card">
+        <div class="role">Display</div>
+        <div class="fname" style="font-family:'Bungee',cursive;">Bungee</div>
+        <div class="fdesc">Titulares, logotipo, botones. Usar siempre con el contorno de tinta (ver sección 04).</div>
+      </div>
+      <div class="sticker font-card">
+        <div class="role">Utilitaria</div>
+        <div class="fname" style="font-family:'JetBrains Mono',monospace;">JetBrains Mono</div>
+        <div class="fdesc">Etiquetas, badges, códigos de color, eyebrows.</div>
+      </div>
+      <div class="sticker font-card">
+        <div class="role">Texto</div>
+        <div class="fname" style="font-family:'Space Grotesk',sans-serif;">Space Grotesk</div>
+        <div class="fdesc">Párrafos, descripciones, UI general.</div>
+      </div>
+    </div>
+
+    <div class="sticker" style="padding:24px 28px;">
+      <div class="type-row"><span class="type-tag">H1 / 64px</span><span class="type-sample display" style="font-size:44px;">Quinn!</span></div>
+      <div class="type-row"><span class="type-tag">H2 / 34px</span><span class="type-sample display" style="font-size:30px;">Creative Studio</span></div>
+      <div class="type-row"><span class="type-tag">Label / 12px</span><span class="type-sample utility" style="font-size:13px; letter-spacing:.08em; text-transform:uppercase;">NUEVO DROP</span></div>
+      <div class="type-row"><span class="type-tag">Body / 16px</span><span class="type-sample body">Estudio creativo con actitud de calle y humor de calavera sonriente.</span></div>
+    </div>
+  </section>
+
+  <!-- 03 MASCOT -->
+  <section>
+    <div class="sec-head">
+      <h2>Mascota & Iconografía</h2>
+      <span class="sec-num">03 — Mascot</span>
+    </div>
+    <p class="sec-desc">La calavera es el elemento de firma: reemplaza puntos, viste letras (la Q del logotipo) y funciona sola como avatar/favicon.</p>
+    <div class="mascot-row">
+      <div class="mascot-item">
+        <div class="frame"><img src="assets/skull-avatar.png" alt="Avatar calavera"></div>
+        <div class="label">Avatar / favicon</div>
+      </div>
+      <div class="mascot-item">
+        <div class="frame" style="background:var(--white);"><img src="assets/q-letterform.png" alt="Letra Q con calavera"></div>
+        <div class="label">Letra-mascota (Q)</div>
+      </div>
+      <div class="mascot-item">
+        <div class="frame" style="background:var(--charcoal);"><img src="assets/logo-wordmark.png" alt="Wordmark Quinn" style="width:92%;"></div>
+        <div class="label">Wordmark sobre oscuro</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 STROKE SYSTEM -->
+  <section>
+    <div class="sec-head">
+      <h2>Sistema de contorno y sombra</h2>
+      <span class="sec-num">04 — Signature</span>
+    </div>
+    <p class="sec-desc">La firma visual de la marca: cada forma (letra, ícono, tarjeta) lleva un contorno grueso de tinta y dos sombras planas apiladas en diagonal — nunca desenfocadas, siempre color sólido.</p>
+    <div class="stroke-demo">
+      <div class="anatomy-word">Q</div>
+      <div class="stroke-layers">
+        <div class="layer-box l1">blush<br>+10/+10</div>
+        <div class="layer-box l2">malva<br>+6/+6</div>
+        <div class="layer-box l3">tinta<br>contorno</div>
+        <div class="layer-box l4">relleno<br>lima</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 COMPONENTS -->
+  <section>
+    <div class="sec-head">
+      <h2>Componentes</h2>
+      <span class="sec-num">05 — UI Kit</span>
+    </div>
+    <div class="comp-grid">
+      <div class="sticker comp-card">
+        <div class="clabel">Botones</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn">Ver más</button>
+          <button class="btn secondary">Contacto</button>
+        </div>
+      </div>
+      <div class="sticker comp-card">
+        <div class="clabel">Badges</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="badge">● NUEVO</span>
+          <span class="badge alt">EN VIVO</span>
+        </div>
+      </div>
+      <div class="sticker comp-card">
+        <div class="clabel">Chips</div>
+        <div class="tag-row">
+          <span class="chip">Ilustración</span>
+          <span class="chip">Branding</span>
+          <span class="chip">Motion</span>
+        </div>
+      </div>
+      <div class="quote-card">
+        <span class="qmark">"</span>
+        <p style="margin:6px 0 0; font-size:15px;">Diseño con carácter de calle, ejecutado con precisión de estudio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 DO/DONT -->
+  <section>
+    <div class="sec-head">
+      <h2>Uso correcto</h2>
+      <span class="sec-num">06 — Do / Don't</span>
+    </div>
+    <div class="dd-grid">
+      <div class="sticker dd-card do">
+        <div class="dd-head do">✓ Sí</div>
+        <p>Mantener el contorno de tinta en todo elemento de marca y respetar el orden de sombras (malva → blush).</p>
+      </div>
+      <div class="sticker dd-card dont">
+        <div class="dd-head dont">✕ No</div>
+        <p>No aplicar sombras difuminadas (blur) ni degradados suaves: rompen el look de sticker plano.</p>
+      </div>
+      <div class="sticker dd-card do">
+        <div class="dd-head do">✓ Sí</div>
+        <p>Usar la calavera como acento puntual (un ojo, un punto, un logotipo) para que mantenga su impacto.</p>
+      </div>
+      <div class="sticker dd-card dont">
+        <div class="dd-head dont">✕ No</div>
+        <p>No repetir la mascota más de una vez por composición ni cambiar su expresión sin justificación.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Quinn Creative Studio — Sistema de Diseño · v1.0</footer>
+
+</div>
+
+</body>
+</html>
