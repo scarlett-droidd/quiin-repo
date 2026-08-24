@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --lime-1: #c4e04a;
+  --lime-2: #9dbb2f;
+  --lime-3: #7fa022;
+  --ink: #2a1730;
+  --ink-soft: #3a2444;
+  --mauve: #5c4463;
+  --charcoal: #221f22;
+  --paper: #faf8f2;
+  --white: #ffffff;
+  --silver-1: #e7e7e7;
+  --silver-2: #b7b7b7;
+  --blush: #f0b6d8;
+  --stroke-w: 5px;
+}
+
+/* ---------- Button ---------- */
+.qn-btn {
+  font-family: 'Bungee', cursive;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--lime-1);
+  border: 3px solid var(--ink);
+  border-radius: 100px;
+  padding: 12px 26px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.qn-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.qn-btn--secondary {
+  background: var(--white);
+}
+.qn-btn--ghost {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---------- Badge ---------- */
+.qn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--ink);
+  color: var(--lime-1);
+  border-radius: 100px;
+  padding: 6px 12px;
+}
+.qn-badge--alt {
+  background: var(--lime-1);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+/* ---------- Chip ---------- */
+.qn-chip {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 6px 12px;
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+}
+
+/* ---------- Color swatch ---------- */
+.qn-swatch {
+  border: var(--stroke-w) solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 5px 5px 0 var(--ink);
+  width: 190px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.qn-swatch__fill {
+  height: 96px;
+}
+.qn-swatch__info {
+  padding: 12px 14px 14px;
+}
+.qn-swatch__name {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.qn-swatch__role {
+  font-size: 12px;
+  color: var(--mauve);
+  margin: 2px 0 8px;
+}
+.qn-swatch__hex {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: var(--paper);
+  padding: 3px 7px;
+  border-radius: 6px;
+  display: inline-block;
+  border: 1px solid var(--silver-2);
+  color: var(--ink);
+}
+
+/* ---------- Quote card ---------- */
+.qn-quote {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 22px;
+  padding: 26px;
+  border: 3px solid var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  max-width: 420px;
+}
+.qn-quote__mark {
+  font-family: 'Bungee', cursive;
+  font-size: 40px;
+  color: var(--lime-1);
+  line-height: 0.6;
+  display: block;
+  margin: 0 0 6px;
+}
+.qn-quote__text {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ---------- Do / Don't card ---------- */
+.qn-dd-card {
+  background: var(--white);
+  border: var(--stroke-w) solid var(--ink);
+  border-radius: 22px;
+  padding: 20px 22px;
+  font-family: 'Space Grotesk', sans-serif;
+  max-width: 360px;
+}
+.qn-dd-card--do {
+  box-shadow: 5px 5px 0 var(--lime-3);
+}
+.qn-dd-card--dont {
+  box-shadow: 5px 5px 0 #c65b6b;
+}
+.qn-dd-card__head {
+  font-family: 'Bungee', cursive;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.qn-dd-card--do .qn-dd-card__head {
+  color: var(--lime-3);
+}
+.qn-dd-card--dont .qn-dd-card__head {
+  color: #c65b6b;
+}
+.qn-dd-card p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0;
+}
